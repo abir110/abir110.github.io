@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abir Alam Srabon | Aspiring Data Analyst</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0b1728;
+      --card: rgba(15, 23, 42, 0.72);
+      --card-strong: rgba(15, 23, 42, 0.9);
+      --text: #e6eef8;
+      --muted: #95a8c7;
+      --line: rgba(148, 163, 184, 0.18);
+      --accent: #67e8f9;
+      --accent-2: #8b5cf6;
+      --accent-3: #22c55e;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(103, 232, 249, 0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 24%),
+        radial-gradient(circle at bottom center, rgba(34, 197, 94, 0.08), transparent 20%),
+        linear-gradient(180deg, #04101d 0%, #07111f 45%, #081522 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 48%, transparent 88%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5.2rem 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(103, 232, 249, 0.06);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(103, 232, 249, 0.6);
+    }
+
+    h1, h2, h3, h4 { margin: 0; }
+
+    .section-title {
+      margin-top: 1rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .section-intro {
+      max-width: 700px;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(4, 16, 29, 0.68);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      position: relative;
+      background:
+        linear-gradient(160deg, rgba(103, 232, 249, 0.22), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 10px 30px rgba(0,0,0,0.28);
+      overflow: hidden;
+    }
+
+    .brand-mark span {
+      position: absolute;
+      bottom: 8px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .brand-mark span:nth-child(1) { left: 10px; height: 13px; }
+    .brand-mark span:nth-child(2) { left: 19px; height: 20px; }
+    .brand-mark span:nth-child(3) { left: 28px; height: 28px; }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .btn {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 0.82rem 1.05rem;
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(103, 232, 249, 0.22);
+      background: rgba(103, 232, 249, 0.06);
+      color: white;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #7dd3fc 38%, #a78bfa 100%);
+      color: #08111f;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 4.8rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .panel,
+    .project-card,
+    .contact-card,
+    .timeline-card,
+    .research-card,
+    .about-card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-copy {
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -45% auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(103, 232, 249, 0.18), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      margin-top: 1rem;
+      font-size: clamp(2.5rem, 5.8vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      max-width: 10ch;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 35%, #67e8f9 75%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.1rem;
+      color: var(--muted);
+      max-width: 660px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.6rem;
+    }
+
+    .meta-grid {
+      margin-top: 1.7rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .meta-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel {
+      padding: 1.35rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .analytics-board {
+      min-height: 320px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: auto, 38px 38px, 38px 38px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-line {
+      position: absolute;
+      inset: 62px 24px 30px 24px;
+    }
+
+    .chart-line svg { width: 100%; height: 100%; }
+
+    .chart-point {
+      fill: #67e8f9;
+      filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.7));
+    }
+
+    .mini-stats {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      gap: 0.7rem;
+      width: 160px;
+    }
+
+    .mini-stat {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7,17,31,0.62);
+      border-radius: 16px;
+      padding: 0.85rem;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.64rem 0.86rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: #d7e3f6;
+      font-size: 0.93rem;
+    }
+
+    .tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .projects-grid,
+    .contact-grid,
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card,
+    .research-card,
+    .timeline-card,
+    .contact-card,
+    .about-card {
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before,
+    .research-card::before,
+    .about-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -15% -30% auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-badge {
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(103, 232, 249, 0.08);
+      border: 1px solid rgba(103, 232, 249, 0.15);
+      white-space: nowrap;
+    }
+
+    .project-card p,
+    .research-card p,
+    .about-card p,
+    .timeline-card p,
+    .contact-card p {
+      color: var(--muted);
+      margin: 0.4rem 0 0;
+    }
+
+    .card-chart {
+      margin-top: 1rem;
+      height: 120px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), transparent),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: auto, 28px 28px, 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bars {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 80px;
+    }
+
+    .bars span {
+      flex: 1;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, rgba(103, 232, 249, 0.95), rgba(139, 92, 246, 0.9));
+      box-shadow: 0 8px 18px rgba(103, 232, 249, 0.18);
+      opacity: 0.95;
+    }
+
+    .bars span:nth-child(1) { height: 34%; }
+    .bars span:nth-child(2) { height: 56%; }
+    .bars span:nth-child(3) { height: 78%; }
+    .bars span:nth-child(4) { height: 62%; }
+    .bars span:nth-child(5) { height: 88%; }
+
+    .project-links,
+    .contact-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .research-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .timeline {
+      margin-top: 1rem;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.15rem;
+      top: 0.2rem;
+      bottom: 0.2rem;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(103, 232, 249, 0.6), rgba(139, 92, 246, 0.4));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.18rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(103, 232, 249, 0.45);
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .split-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .list-card {
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .list-card h4 {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .list-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .list-card li { margin-bottom: 0.35rem; }
+
+    .contact-card strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .contact-card a {
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover { color: var(--accent); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .research-layout,
+      .projects-grid,
+      .contact-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-grid,
+      .split-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title { max-width: none; }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        padding: 0.9rem 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 0.7rem 0.85rem;
+      }
+
+      .hero-copy,
+      .panel,
+      .project-card,
+      .research-card,
+      .timeline-card,
+      .contact-card,
+      .about-card {
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#top">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand-text">
+            <strong>Abir Alam Srabon</strong>
+            <small>Aspiring Data Analyst</small>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Data • Insight • Impact</div>
+          <h1 class="hero-title">
+            Turning <span>complex data</span> into clear decisions.
+          </h1>
+          <p class="hero-subtitle">
+            I'm <strong>Abir Alam Srabon</strong>, an <strong>Aspiring Data Analyst | MSc Data Science</strong>.
+            I build analytical solutions using SQL, Python, statistics, and dashboarding to uncover patterns,
+            explain trends, and support better decision-making.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Explore Projects</a>
+            <a class="btn" href="#research">View Research</a>
+            <a class="btn" href="#contact">Get In Touch</a>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <strong>SQL + Python</strong>
+              <span>Analytical workflows and data wrangling</span>
+            </div>
+            <div class="meta-card">
+              <strong>Dashboard Thinking</strong>
+              <span>Storytelling with metrics and visual clarity</span>
+            </div>
+            <div class="meta-card">
+              <strong>MSc Background</strong>
+              <span>Academic rigour with practical data projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="panel">
+            <h3>Analytics Snapshot</h3>
+            <div class="analytics-board">
+              <div class="mini-stats">
+                <div class="mini-stat">
+                  <strong>Forecasting</strong>
+                  <span>Trend interpretation</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>Segmentation</strong>
+                  <span>Pattern discovery</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>Reporting</strong>
+                  <span>Insight communication</span>
+                </div>
+              </div>
+              <div class="chart-line" aria-hidden="true">
+                <svg viewBox="0 0 500 220" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#67e8f9" />
+                      <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 180 C45 165, 65 110, 110 120 S190 170, 235 135 S315 65, 360 85 S435 125, 500 35" fill="none" stroke="url(#lineGradient)" stroke-width="5" stroke-linecap="round" />
+                  <path d="M0 180 C45 165, 65 110, 110 120 S190 170, 235 135 S315 65, 360 85 S435 125, 500 35 L500 220 L0 220 Z" fill="url(#lineGradient)" opacity="0.10" />
+                  <circle class="chart-point" cx="110" cy="120" r="5" />
+                  <circle class="chart-point" cx="235" cy="135" r="5" />
+                  <circle class="chart-point" cx="360" cy="85" r="5" />
+                  <circle class="chart-point" cx="500" cy="35" r="6" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Core Tools</h3>
+            <div class="skill-cloud">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Statistics</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Data Visualisation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="eyebrow">Portfolio Highlights</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-intro">
+        These project sections are designed to present analytical thinking, technical workflow, and business-oriented insight.
+        We can replace these placeholders with your real projects one by one.
+      </p>
+      <div class="project-card">
+      <h3>⚽ FC Barcelona Performance Analysis</h3>
+    
+      <p class="project-desc">
+        A data-driven analysis of Barcelona’s performance using real match data. 
+        Includes trend analysis, win rate evaluation, and opponent difficulty insights.
+      </p>
+    
+    <div class="tags">
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Visualization</span>
+        <span>Sports Analytics</span>
+    </div>
+    
+    <a class="project-link" href="https://github.com/abir110/barcelona-performance-analysis" target="_blank">
+        View Project →
+    </a>
+</div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="card-top">
+            <div>
+              <h3>Sales Performance Analysis</h3>
+              <p>Identify revenue trends, seasonality, and product-level insight for better decision-making.</p>
+            </div>
+            <span class="card-badge">Case Study</span>
+          </div>
+          <div class="skill-cloud">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Power BI</span>
+          </div>
+          <div class="card-chart" aria-hidden="true">
+            <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="project-links">
+            <a class="btn" href="#">GitHub</a>
+            <a class="btn" href="#">Read More</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div>
+              <h3>Customer Segmentation</h3>
+              <p>Group customers using behavioural patterns to support targeted strategy and retention efforts.</p>
+            </div>
+            <span class="card-badge">Analytics</span>
+          </div>
+          <div class="skill-cloud">
+            <span class="tag">Clustering</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Visualisation</span>
+          </div>
+          <div class="card-chart" aria-hidden="true">
+            <div class="bars"><span style="height:42%"></span><span style="height:74%"></span><span style="height:55%"></span><span style="height:88%"></span><span style="height:67%"></span></div>
+          </div>
+          <div class="project-links">
+            <a class="btn" href="#">GitHub</a>
+            <a class="btn" href="#">Read More</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div>
+              <h3>SQL Business Insights</h3>
+              <p>Answer operational questions using joins, aggregations, window functions, and KPI-driven analysis.</p>
+            </div>
+            <span class="card-badge">SQL</span>
+          </div>
+          <div class="skill-cloud">
+            <span class="tag">SQL</span>
+            <span class="tag">KPIs</span>
+            <span class="tag">Reporting</span>
+          </div>
+          <div class="card-chart" aria-hidden="true">
+            <div class="bars"><span style="height:58%"></span><span style="height:48%"></span><span style="height:81%"></span><span style="height:64%"></span><span style="height:92%"></span></div>
+          </div>
+          <div class="project-links">
+            <a class="btn" href="#">GitHub</a>
+            <a class="btn" href="#">Read More</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="card-top">
+            <div>
+              <h3>Dashboard Storytelling</h3>
+              <p>Present complex metrics clearly through interactive visual summaries and decision-ready reporting.</p>
+            </div>
+            <span class="card-badge">Visual</span>
+          </div>
+          <div class="skill-cloud">
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Insights</span>
+          </div>
+          <div class="card-chart" aria-hidden="true">
+            <div class="bars"><span style="height:40%"></span><span style="height:66%"></span><span style="height:85%"></span><span style="height:62%"></span><span style="height:78%"></span></div>
+          </div>
+          <div class="project-links">
+            <a class="btn" href="#">GitHub</a>
+            <a class="btn" href="#">Read More</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="research">
+      <div class="eyebrow">Academic Work</div>
+      <h2 class="section-title">Research & Dissertation</h2>
+      <p class="section-intro">
+        A space to present your dissertation, technical writing, and research-oriented projects in a professional format.
+      </p>
+
+      <div class="research-layout">
+        <article class="research-card">
+          <div class="card-top">
+            <div>
+              <h3>Redefining Job Categorisation in the Gaming and Technology Industry</h3>
+              <p>Using skill-based clustering and confidence-aware taxonomy construction to improve job categorisation.</p>
+            </div>
+            <span class="card-badge">Dissertation</span>
+          </div>
+
+          <div class="split-list">
+            <div class="list-card">
+              <h4>Focus Areas</h4>
+              <ul>
+                <li>Skill-based clustering</li>
+                <li>Taxonomy construction</li>
+                <li>Confidence-aware categorisation</li>
+                <li>Industry-specific labour insights</li>
+              </ul>
+            </div>
+            <div class="list-card">
+              <h4>Methods</h4>
+              <ul>
+                <li>Data preprocessing</li>
+                <li>Feature engineering</li>
+                <li>Unsupervised learning</li>
+                <li>Interpretive evaluation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <a class="btn" href="#">Paper Link</a>
+            <a class="btn" href="#">Project Details</a>
+          </div>
+        </article>
+
+        <aside class="timeline-card">
+          <h3>Research Journey</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Problem Definition</strong>
+              <p>Exploring how jobs can be categorised more meaningfully from skills rather than rigid labels.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Data Preparation</strong>
+              <p>Cleaning, structuring, and engineering features suitable for clustering and taxonomy design.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Model Exploration</strong>
+              <p>Testing clustering approaches to uncover latent role groupings within gaming and technology jobs.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Insight Delivery</strong>
+              <p>Turning technical outputs into interpretable, confidence-aware categorisation logic.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="eyebrow">Professional Profile</div>
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">
+        This section introduces your background, strengths, and the kind of analytical value you want to bring to employers.
+      </p>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>Who I Am</h3>
+          <p>
+            I am an MSc Data Science student with a strong interest in data analysis, insight generation, and business-oriented problem solving.
+            I enjoy working with data from raw exploration through to visual communication, using analytical methods to produce clear and useful findings.
+          </p>
+        </article>
+
+        <article class="about-card">
+          <h3>What I Bring</h3>
+          <p>
+            My focus is on combining technical tools with structured thinking: cleaning data, exploring patterns, building dashboards,
+            and communicating results in a way that supports real decisions. I aim to grow into a role where analysis creates measurable impact.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="eyebrow">Let's Connect</div>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-intro">
+        Ready for collaboration, opportunities, and conversations around data, analytics, and research.
+      </p>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <strong>Email</strong>
+          <p><a href="mailto:abiralamsrabon98@gmail.com">abiralamsrabon98@gmail.com</a></p>
+        </article>
+
+        <article class="contact-card">
+          <strong>LinkedIn</strong>
+          <p><a href="https://www.linkedin.com/in/abir-alam-srabon/" target="_blank">linkedin.com/in/abir-alam-srabon</a></p>
+        </article>
+
+        <article class="contact-card">
+          <strong>GitHub</strong>
+          <p><a href="https://github.com/abir110" target="_blank">github.com/abir110</a></p>
+        </article>
+
+        <article class="contact-card">
+          <strong>Current Focus</strong>
+          <p>Building a polished analyst portfolio and showcasing impactful data projects.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Abir Alam Srabon — Portfolio crafted for data analytics, research, and professional impact.</p>
+    </div>
+  </footer>
+</body>
+</html>
