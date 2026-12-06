@@ -7,7 +7,13 @@
 <meta name="description" content="Data & Business Analyst with an MSc in Data Science. SQL, Python and Power BI projects, with a focus on data for the natural world.">
 <meta property="og:title" content="Abir Alam Srabon | Data & Business Analyst">
 <meta property="og:description" content="Turning messy, real-world data into insight people act on, with a focus on the natural world.">
-<meta property="og:image" content="assets/ocean.jpg">
+<meta property="og:image" content="https://abir110.github.io/assets/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abir110.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A2638">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23123E55'/%3E%3Cpath d='M8 36c6-5 10-5 16 0s10 5 16 0 10-5 16 0' stroke='%238EF0E2' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +59,8 @@ a{color:inherit}
 .nav a:hover{border-bottom-color:currentColor}
 .site-head.scrolled{background:rgba(238,247,245,.82);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(14,42,51,.08)}
 .site-head.deep{background:rgba(10,38,56,.78);color:var(--foam);box-shadow:0 1px 0 rgba(142,240,226,.12)}
-@media (max-width:560px){.nav a:nth-child(3){display:none}.brand{font-size:17px}.nav{gap:14px}.nav a{font-size:14px}}
-@media (max-width:370px){.nav a:nth-child(2){display:none}}
+@media (max-width:560px){.nav a:nth-child(2){display:none}.brand{font-size:17px}.nav{gap:14px}.nav a{font-size:14px}}
+@media (max-width:370px){.nav a:nth-child(3){display:none}}
 
 /* ---------- depth gauge ---------- */
 .gauge{position:fixed;left:clamp(10px,1.6vw,26px);top:50%;transform:translateY(-50%);z-index:30;display:flex;gap:12px;align-items:center;pointer-events:none;transition:color .4s}
@@ -133,11 +139,12 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,58px);line-
 .stats span{font-size:13.5px;color:var(--foam-soft)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:rgba(234,246,244,.05);border:1px solid rgba(142,240,226,.18);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .25s,transform .25s}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;color:inherit;background:rgba(234,246,244,.05);border:1px solid rgba(142,240,226,.18);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;transition:border-color .25s,transform .25s}
 .card:hover{border-color:rgba(142,240,226,.6);transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.card:hover{transform:none}}
 .card-img{aspect-ratio:16/9;background:#EAF5F8;overflow:hidden}
-.card-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card-img{padding:10px;background:#F7FBFB}
+.card-img img{width:100%;height:100%;object-fit:contain;object-position:center}
 .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.2;margin:0}
 .card p{margin:0;color:var(--foam-soft);font-size:15.5px}
@@ -145,7 +152,9 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,58px);line-
 .result b{color:var(--glow);font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(142,240,226,.1);color:var(--foam-soft)}
-.more{font-size:14.5px;font-weight:600;color:var(--glow)}
+.more{font:inherit;font-size:14.5px;font-weight:600;color:var(--glow);background:none;border:0;padding:0;cursor:pointer;text-align:left;align-self:flex-start}
+.card .more::after{content:"";position:absolute;inset:0;border-radius:20px}
+.card:focus-within{border-color:rgba(142,240,226,.6)}
 .card[hidden],.feature[hidden]{display:none}
 
 /* ---------- experience: the midnight zone ---------- */
@@ -194,6 +203,59 @@ dialog[open]{animation:surface .28s ease-out}
 .dlg-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:42px;height:42px;border-radius:50%;border:0;background:rgba(4,12,21,.75);color:var(--foam);font-size:22px;cursor:pointer;z-index:2}
 .dlg-close:hover{background:var(--glow);color:var(--abyss)}
 .dlg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+/* ---------- planet series ---------- */
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:8px 0 22px}
+.group-head h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);margin:0;letter-spacing:-.01em}
+.group-head p{margin:0;color:var(--foam-soft);max-width:34em}
+.group-head.other{margin-top:clamp(56px,7vw,84px)}
+.feature.alt{grid-template-columns:1fr 1.15fr}
+.feature.alt .feature-img{order:2}
+@media (max-width:880px){.feature.alt{grid-template-columns:1fr}.feature.alt .feature-img{order:0}}
+.group[hidden]{display:none}
+
+/* ---------- dialog extras ---------- */
+.dlg-means{background:rgba(142,240,226,.08);border:1px solid rgba(142,240,226,.25);border-radius:16px;padding:6px 20px 16px;margin-top:26px}
+.dlg-means h4{margin-top:14px}
+.dlg-means[hidden]{display:none}
+.btn-copy{border-color:rgba(142,240,226,.5);color:var(--foam);background:transparent}
+.btn-copy:hover{background:rgba(142,240,226,.1)}
+
+/* ---------- chatbot ---------- */
+.bot-toggle{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:60;display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:15px;color:var(--abyss);background:var(--glow);border:0;border-radius:999px;padding:10px 18px 10px 10px;cursor:pointer;box-shadow:0 0 0 1px rgba(10,38,56,.08),0 10px 30px rgba(4,12,21,.35),0 0 24px rgba(142,240,226,.45)}
+.bot-toggle:hover{background:#B6F7EE}
+.bot-orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0,#C9FFF7 18%,var(--deep-teal) 70%);box-shadow:0 0 12px rgba(142,240,226,.9);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px rgba(142,240,226,.7)}50%{box-shadow:0 0 18px rgba(142,240,226,1)}}
+@media (prefers-reduced-motion: reduce){.bot-orb{animation:none}}
+.bot-toggle[aria-expanded="true"]{display:none}
+.bot{position:fixed;right:clamp(10px,2.4vw,28px);bottom:clamp(10px,2.4vw,28px);z-index:61;width:min(400px,calc(100vw - 20px));height:min(600px,calc(100svh - 90px));display:flex;flex-direction:column;background:var(--abyss);color:var(--foam);border:1px solid rgba(142,240,226,.3);border-radius:22px;box-shadow:0 24px 60px rgba(4,12,21,.6);overflow:hidden}
+.bot[hidden]{display:none}
+.bot-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-bottom:1px solid rgba(142,240,226,.15);background:rgba(4,12,21,.35)}
+.bot-head .bot-orb{width:26px;height:26px;flex:none}
+.bot-head h2{font-family:var(--serif);font-size:19px;margin:0;line-height:1.2;letter-spacing:0}
+.bot-head p{margin:0;font-size:12.5px;color:var(--foam-soft)}
+.bot-close{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(234,246,244,.08);color:var(--foam);font-size:20px;cursor:pointer;flex:none}
+.bot-close:hover{background:var(--glow);color:var(--abyss)}
+.bot-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0 8px;padding-left:18px}.msg li{margin-bottom:3px}
+.msg a{color:var(--glow)}
+.msg-bot{background:rgba(234,246,244,.07);border:1px solid rgba(142,240,226,.14);border-bottom-left-radius:4px;align-self:flex-start}
+.msg-user{background:var(--glow);color:var(--abyss);border-bottom-right-radius:4px;align-self:flex-end}
+.msg .inline-open{font:inherit;color:var(--glow);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.chip{font:inherit;font-size:13.5px;color:var(--foam);background:transparent;border:1px solid rgba(142,240,226,.4);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.chip:hover{background:rgba(142,240,226,.12);border-color:var(--glow)}
+.bot-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(142,240,226,.15)}
+.bot-form input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--foam);background:rgba(234,246,244,.06);border:1px solid rgba(142,240,226,.3);border-radius:999px;padding:10px 16px}
+.bot-form input::placeholder{color:#8FAEB5}
+.bot-form button{font:inherit;font-weight:600;color:var(--abyss);background:var(--glow);border:0;border-radius:999px;padding:0 16px;cursor:pointer}
+.bot-note{font-size:11.5px;color:#8FAEB5;padding:0 16px 10px;margin:0}
+.typing{display:inline-flex;gap:4px}.typing span{width:6px;height:6px;border-radius:50%;background:var(--glow);opacity:.4;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -227,6 +289,7 @@ dialog[open]{animation:surface .28s ease-out}
       <p class="lede">I'm Abir, a data and business analyst with an MSc in Data Science. I turn messy, real-world data into insight people act on, and I want to put that work to use for the natural world.</p>
       <div class="btns">
         <a class="btn btn-solid" href="#work">Dive into my work</a>
+        <a class="btn btn-line" href="assets/Abir_Alam_Srabon_CV.pdf" download>Download CV</a>
         <a class="btn btn-line" href="mailto:abiralamsrabon98@gmail.com">Email me</a>
       </div>
     </div>
@@ -266,7 +329,8 @@ dialog[open]{animation:surface .28s ease-out}
         <div>
           <h3>Why the natural world</h3>
           <p>The natural history films I admire most, above all Sir David Attenborough's, make the evidence impossible to ignore. They show that a good story about the planet rests on careful, patient observation, and that is exactly what good data analysis is.</p>
-          <p>My ambition is to bring that rigour to natural history and conservation: helping film teams, researchers and conservation organisations turn measurements into stories that change minds. My CO₂ intelligence brief, built for a wildlife documentary scenario, is a first step in that direction.</p>
+          <p>My ambition is to bring that rigour to natural history and conservation: helping film teams, researchers and conservation organisations turn measurements into stories that change minds.</p>
+          <p>That is what my <a href="#series">Planet series</a> is for: independent data stories about the state of the natural world, starting with carbon emissions and plastic pollution, each one ending with what the evidence means and what can be done.</p>
         </div>
       </div>
     </div>
@@ -287,80 +351,123 @@ dialog[open]{animation:surface .28s ease-out}
         <button type="button" data-filter="powerbi" aria-pressed="false">Power BI</button>
         <button type="button" data-filter="sql" aria-pressed="false">SQL</button>
         <button type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" data-filter="other" aria-pressed="false">Other</button>
       </div>
 
-      <article class="feature" data-tags="nature powerbi sql">
-        <div class="feature-img"><img src="assets/ocean.jpg" alt="Power BI dashboard showing global CO₂ emissions from 1900 to 2024, the USA versus China emissions race, the top 10 emitters and emissions by decade" loading="lazy"></div>
-        <div class="feature-body">
-          <span class="badge">Featured project</span>
-          <h3>Ocean &amp; Atmosphere: a CO₂ intelligence brief</h3>
-          <p>A data brief for a wildlife documentary team: how did the planet's emissions get here, and where should the story focus? 125 years of data across 215 countries and territories.</p>
-          <ul class="stats">
-            <li><b>19×</b><span>rise in annual emissions since 1900</span></li>
-            <li><b>2006</b><span>the year China overtook the USA</span></li>
-            <li><b>−45%</b><span>UK cut since 2000, the deepest in the G7</span></li>
-          </ul>
-          <div class="btns">
-            <button class="btn btn-glow" type="button" data-open="ocean">Read the case study</button>
-          </div>
+      <div class="group" id="series">
+        <div class="group-head">
+          <h3>The Planet series</h3>
+          <p>Independent data stories about the natural world: what the evidence shows, and what it means.</p>
         </div>
-      </article>
 
-      <div class="grid">
-        <button class="card" type="button" data-open="car" data-tags="powerbi sql">
-          <div class="card-img"><img src="assets/car.jpg" alt="Bar chart: dealer margin rises with price, from 6.4% under $20k to 9.1% above $45k" loading="lazy"></div>
-          <div class="card-body">
-            <h3>Car market pricing analysis</h3>
-            <p>What drives a car's price, and where do dealers make the most margin?</p>
-            <p class="result">Horsepower explains <b>77%</b> of price variation; large V8s earn luxury-level margin at a <b>36% lower</b> price.</p>
-            <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>Segmentation</span></div>
-            <span class="more">Read the case study</span>
+        <article class="feature" data-tags="nature powerbi sql">
+          <div class="feature-img"><img src="assets/ocean.jpg" alt="Power BI dashboard showing global CO₂ emissions from 1900 to 2024, the USA versus China emissions race, the top 10 emitters and emissions by decade" loading="lazy"></div>
+          <div class="feature-body">
+            <span class="badge">Planet series · 01</span>
+            <h3>Ocean &amp; Atmosphere: a CO₂ intelligence brief</h3>
+            <p>A data brief for a wildlife documentary team: how did the planet's emissions get here, and where should the story focus? 125 years of data across 215 countries and territories.</p>
+            <ul class="stats">
+              <li><b>19×</b><span>rise in annual emissions since 1900</span></li>
+              <li><b>2006</b><span>the year China overtook the USA</span></li>
+              <li><b>−45%</b><span>UK cut since 2000, the deepest in the G7</span></li>
+            </ul>
+            <div class="btns">
+              <button class="btn btn-glow" type="button" data-open="ocean">Read the case study</button>
+            </div>
           </div>
-        </button>
+        </article>
 
-        <button class="card" type="button" data-open="music" data-tags="ml">
-          <div class="card-img"><img src="assets/music.jpg" alt="Bar chart of how often each music genre is tagged correctly, between 78% and 91%" loading="lazy"></div>
-          <div class="card-body">
-            <h3>Music genre tagging for a streaming service</h3>
-            <p>Can genre tagging be automated, and is it reliable for every genre?</p>
-            <p class="result"><b>87%</b> accuracy on unseen songs; auto-tagging confident predictions covers <b>83%</b> of songs at <b>93%</b> accuracy.</p>
-            <div class="tags"><span>Python</span><span>scikit-learn</span><span>Imbalanced data</span></div>
-            <span class="more">Read the case study</span>
+        <article class="feature alt" data-tags="nature ml">
+          <div class="feature-img"><img src="assets/plastic-growth.jpg" alt="Global plastic production from 1950 to 2019, and the running share of all plastic ever made, crossing half in 2006" loading="lazy"></div>
+          <div class="feature-body">
+            <span class="badge">Planet series · 02</span>
+            <h3>The Plastic Age: 70 years of plastic, and the next 20</h3>
+            <p>How fast has plastic grown, where does it end up, where does ocean plastic come from, and what happens by 2045 if nothing changes? Five research datasets and a backtested forecast.</p>
+            <ul class="stats">
+              <li><b>2006</b><span>half of all plastic ever made was produced after this year</span></li>
+              <li><b>20%</b><span>of plastic waste recycled in 2015</span></li>
+              <li><b>83%</b><span>of ocean plastic comes from just 10 countries</span></li>
+            </ul>
+            <div class="btns">
+              <button class="btn btn-glow" type="button" data-open="plastic">Read the case study</button>
+            </div>
           </div>
-        </button>
+        </article>
+      </div>
 
-        <button class="card" type="button" data-open="dissertation" data-tags="ml">
-          <div class="card-img"><img src="assets/dissertation.jpg" alt="t-SNE map of job postings forming one continuous skill space with a few small niche clusters" loading="lazy"></div>
-          <div class="card-body">
-            <h3>Job categorisation by skills (MSc dissertation)</h3>
-            <p>Can messy job titles be replaced by a skill-based taxonomy?</p>
-            <p class="result">Across <b>64,230</b> postings, <b>94%</b> of roles turned out to be hybrids. Awarded a <b>Distinction</b>.</p>
-            <div class="tags"><span>NLP</span><span>TF-IDF</span><span>Clustering</span></div>
-            <span class="more">Read the case study</span>
-          </div>
-        </button>
+      <div class="group" id="other-work">
+        <div class="group-head other">
+          <h3>Other work</h3>
+          <p>Health, business, machine learning and network projects that show the same approach on different questions.</p>
+        </div>
 
-        <button class="card" type="button" data-open="barcelona" data-tags="sports">
-          <div class="card-img"><img src="assets/barcelona.jpg" alt="Charts of FC Barcelona's results, points per game, goals and win rate by season" loading="lazy"></div>
-          <div class="card-body">
-            <h3>FC Barcelona: five seasons of La Liga</h3>
-            <p>How consistent are Barcelona, and how big is their home advantage?</p>
-            <p class="result">Points per game rose from <b>1.92 to 2.48</b>; they win <b>77.5%</b> at home vs 62.2% away.</p>
-            <div class="tags"><span>Python</span><span>pandas</span><span>EDA</span></div>
-            <span class="more">Read the case study</span>
-          </div>
-        </button>
+        <div class="grid">
+          <article class="card" data-tags="ml">
+            <div class="card-img"><img src="assets/epitope.jpg" alt="Line chart of balanced accuracy against decision threshold, peaking around 0.45 rather than the default 0.5" loading="lazy"></div>
+            <div class="card-body">
+              <h3>Predicting immune targets for Chagas disease</h3>
+              <p>Can machine learning help vaccine researchers decide which protein fragments to test first?</p>
+              <p class="result">Finds <b>74%</b> of epitopes with balanced accuracy <b>0.80</b> on unseen protein groups, where only <b>0.74%</b> of rows are positive.</p>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Nested CV</span><span>Imbalanced data</span></div>
+              <button class="more" type="button" data-open="epitope">Read the case study<span class="sr-only">: Predicting immune targets for Chagas disease</span></button>
+            </div>
+          </article>
 
-        <button class="card" type="button" data-open="network" data-tags="ml">
-          <div class="card-img"><img src="assets/network.jpg" alt="Charts of average cascade size and its variance against failure probability, peaking at 0.10" loading="lazy"></div>
-          <div class="card-body">
-            <h3>The Wikipedia voting network</h3>
-            <p>Who influences whom across 103,689 adminship votes, and how fragile is the network?</p>
-            <p class="result">Failures cascade network-wide at a probability of just <b>0.10</b>.</p>
-            <div class="tags"><span>NetworkX</span><span>Graph analysis</span><span>Simulation</span></div>
-            <span class="more">Read the case study</span>
-          </div>
-        </button>
+          <article class="card" data-tags="powerbi sql">
+            <div class="card-img"><img src="assets/car.jpg" alt="Bar chart: dealer margin rises with price, from 6.4% under $20k to 9.1% above $45k" loading="lazy"></div>
+            <div class="card-body">
+              <h3>Car market pricing analysis</h3>
+              <p>What drives a car's price, and where do dealers make the most margin?</p>
+              <p class="result">Horsepower explains <b>77%</b> of price variation; large V8s earn luxury-level margin at a <b>36% lower</b> price.</p>
+              <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>Segmentation</span></div>
+              <button class="more" type="button" data-open="car">Read the case study<span class="sr-only">: Car market pricing analysis</span></button>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ml">
+            <div class="card-img"><img src="assets/music.jpg" alt="Bar chart of how often each music genre is tagged correctly, between 78% and 91%" loading="lazy"></div>
+            <div class="card-body">
+              <h3>Music genre tagging for a streaming service</h3>
+              <p>Can genre tagging be automated, and is it reliable for every genre?</p>
+              <p class="result"><b>87%</b> accuracy on unseen songs; auto-tagging confident predictions covers <b>83%</b> of songs at <b>93%</b> accuracy.</p>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Imbalanced data</span></div>
+              <button class="more" type="button" data-open="music">Read the case study<span class="sr-only">: Music genre tagging</span></button>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ml">
+            <div class="card-img"><img src="assets/dissertation.jpg" alt="t-SNE map of job postings forming one continuous skill space with a few small niche clusters" loading="lazy"></div>
+            <div class="card-body">
+              <h3>Job categorisation by skills (MSc dissertation)</h3>
+              <p>Can messy job titles be replaced by a skill-based taxonomy?</p>
+              <p class="result">Across <b>64,230</b> postings, <b>94%</b> of roles turned out to be hybrids. Awarded a <b>Distinction</b>.</p>
+              <div class="tags"><span>NLP</span><span>TF-IDF</span><span>Clustering</span></div>
+              <button class="more" type="button" data-open="dissertation">Read the case study<span class="sr-only">: Job categorisation by skills</span></button>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ml">
+            <div class="card-img"><img src="assets/network.jpg" alt="Charts of average cascade size and its variance against failure probability, peaking at 0.10" loading="lazy"></div>
+            <div class="card-body">
+              <h3>The Wikipedia voting network</h3>
+              <p>Who influences whom across 103,689 adminship votes, and how fragile is the network?</p>
+              <p class="result">Failures cascade network-wide at a probability of just <b>0.10</b>.</p>
+              <div class="tags"><span>NetworkX</span><span>Graph analysis</span><span>Simulation</span></div>
+              <button class="more" type="button" data-open="network">Read the case study<span class="sr-only">: The Wikipedia voting network</span></button>
+            </div>
+          </article>
+
+          <article class="card" data-tags="other">
+            <div class="card-img"><img src="assets/barcelona.jpg" alt="Charts of FC Barcelona's results, points per game, goals and win rate by season" loading="lazy"></div>
+            <div class="card-body">
+              <h3>FC Barcelona: five seasons of La Liga</h3>
+              <p>How consistent are Barcelona, and how big is their home advantage?</p>
+              <p class="result">Points per game rose from <b>1.92 to 2.48</b>; they win <b>77.5%</b> at home vs 62.2% away.</p>
+              <div class="tags"><span>Python</span><span>pandas</span><span>EDA</span></div>
+              <button class="more" type="button" data-open="barcelona">Read the case study<span class="sr-only">: FC Barcelona</span></button>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -374,28 +481,36 @@ dialog[open]{animation:surface .28s ease-out}
         <ol class="timeline">
           <li>
             <h3>Research Assistant</h3>
-            <p class="org">Innovate UK project</p>
+            <p class="org">Incode Technology UK Ltd · London (hybrid) · Nov 2025 – Mar 2026</p>
             <ul>
-              <li>Gathered requirements from engineering stakeholders and analysed large-scale manufacturing data to find energy inefficiencies.</li>
-              <li>Findings directly informed three system optimisation strategies adopted by the engineering team.</li>
-              <li>Built Power BI dashboards that became part of the team's weekly reporting.</li>
+              <li>IncodeSense, an Innovate UK feasibility project to cut energy use and waste in SME manufacturing.</li>
+              <li>Turned engineers' reporting needs into Power BI dashboards that the team adopted into its weekly reporting.</li>
+              <li>Found patterns in energy use, process instability and defect-related waste in Python, shaping three optimisation strategies the engineering team adopted.</li>
+              <li>Prepared and validated manufacturing datasets, and helped test causal AI and anomaly detection models.</li>
             </ul>
           </li>
           <li>
             <h3>Data Analyst Intern</h3>
-            <p class="org">Felix Controls</p>
+            <p class="org">Felix Controls Limited · Dhaka · Nov 2023 – Jan 2024</p>
             <ul>
-              <li>Elicited requirements from cross-functional teams.</li>
-              <li>Cleaned and standardised business data.</li>
-              <li>Built dashboards giving leadership real-time visibility of KPIs.</li>
+              <li>Analysed temperature and ventilation data from air control systems at a pharmaceutical manufacturer.</li>
+              <li>Turned a broad request for "better reporting" into a clear set of KPIs and data quality checks.</li>
+              <li>Built Power BI dashboards that replaced manual reporting and gave leadership real-time KPIs.</li>
             </ul>
           </li>
           <li>
             <h3>MSc Data Science</h3>
-            <p class="org">Aston University, Birmingham</p>
+            <p class="org">Aston University, Birmingham · 2025 – 2026</p>
             <ul>
               <li>Dissertation on skill-based clustering of 70,000+ job postings, awarded a Distinction.</li>
               <li>Machine learning, statistical modelling and network science.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>BSc Computer Science</h3>
+            <p class="org">BRAC University, Dhaka · 2018 – 2023</p>
+            <ul>
+              <li>Led and published a peer-reviewed IEEE paper: <i>A Comparative Study of Chatbots Catered Toward Mental Health</i>.</li>
             </ul>
           </li>
         </ol>
@@ -419,6 +534,7 @@ dialog[open]{animation:surface .28s ease-out}
       <p>I'm looking for Data Analyst and Business Analyst roles across the UK, and I'd especially love to hear from teams working on the environment, conservation or natural history.</p>
       <div class="btns">
         <a class="btn btn-glow" href="mailto:abiralamsrabon98@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="assets/Abir_Alam_Srabon_CV.pdf" download>Download CV</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/abir-alam-srabon" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/abir110" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -440,6 +556,10 @@ dialog[open]{animation:surface .28s ease-out}
     <ul id="dlgDid"></ul>
     <h4>What I found</h4>
     <ul id="dlgFound"></ul>
+    <div class="dlg-means" id="dlgMeansWrap" hidden>
+      <h4>What this means</h4>
+      <ul id="dlgMeans"></ul>
+    </div>
     <h4>Tools</h4>
     <p id="dlgTools"></p>
     <div class="dlg-links" id="dlgLinks"></div>
@@ -465,8 +585,65 @@ const PROJECTS = {
       "The UK cut emissions by 45% between 2000 and 2024, the deepest cut in the G7.",
       "The 2020 pandemic dip was only 4.3%, and emissions were back above 2019 levels a year later."
     ],
+    means: [
+      "Who emits most today and who emitted most over time are different countries, so a fair story needs both views.",
+      "The UK's 45% cut shows that a large economy can reduce emissions deeply while it keeps running.",
+      "A global lockdown cut emissions by only 4.3%: lasting change has to come from how energy is produced, not only from people using less."
+    ],
     tools: "Python (pandas), SQL (SQLite), Power BI, DAX",
     repo: "Ocean-Health-CO2-Intelligence"
+  },
+  plastic: {
+    title: "The Plastic Age: 70 years of plastic, and the next 20",
+    img: "assets/plastic-growth.jpg",
+    alt: "Global plastic production from 1950 to 2019, and the running share of all plastic ever made, crossing half in 2006",
+    q: "Plastic has only been mass-produced since about 1950. How fast has it grown, where does it end up, where does ocean plastic come from, and what will the next 20 years bring?",
+    did: [
+      "Combined data from four peer-reviewed studies (Geyer, Jambeck, Meijer, Lebreton) and the OECD via Our World in Data, keeping interpolated years out of model training.",
+      "Compared plastic waste per person with plastic entering the ocean, by country and by river.",
+      "Backtested four forecasting models on years they had not seen, then simulated 10,000 futures with a block bootstrap to get an 80% range.",
+      "Checked the forecast against the OECD's independent projections and translated production into waste and leakage."
+    ],
+    found: [
+      "Production grew 230-fold, from 2 to 460 million tonnes a year (1950–2019); half of all plastic ever made was produced after 2006.",
+      "In 2015 only about 20% of plastic waste was recycled; 55% was simply discarded.",
+      "Countries producing the most waste per person leak the least: 10 countries account for 83% of ocean plastic, and 50 rivers carry 27%.",
+      "The best model forecast unseen years within 3%, and projects about 656 million tonnes a year by 2045, in line with the OECD to 2030 and more cautious after.",
+      "Even if pollution had stopped in 2020, floating ocean plastic would still grow 17% by 2045 as it breaks into microplastics."
+    ],
+    means: [
+      "Stopping plastic from reaching nature matters far more than cleaning it up later, because it keeps breaking into smaller pieces.",
+      "Ocean plastic is concentrated: better waste collection in a limited number of countries and river basins would cut it dramatically.",
+      "Recycling alone can't keep up. Using less single-use plastic, and not exporting waste to places that can't manage it, have to come first."
+    ],
+    tools: "Python (pandas, NumPy, SciPy, Matplotlib), forecasting, bootstrap simulation, Jupyter",
+    repo: "plastic-pollution-analysis",
+    extra: [{label: "Read the notebook", href: "plastic-pollution-analysis/blob/main/notebooks/plastic_pollution.ipynb"}]
+  },
+  epitope: {
+    title: "Predicting immune targets in the parasite behind Chagas disease",
+    img: "assets/epitope-models.jpg",
+    alt: "Comparison of five modelling approaches by ROC-AUC and balanced accuracy",
+    q: "Chagas disease can lead to chronic heart failure. Vaccines and diagnostic tests start from B-cell epitopes, which are slow and expensive to find in the lab. Can machine learning rank protein positions so researchers test the most promising ones first?",
+    did: [
+      "Worked with 45,000 protein positions and 1,635 features (1,280 ESM-2 protein-language-model embeddings plus 355 sequence descriptors).",
+      "Handled extreme rarity (only 0.74% of rows are epitopes) with balanced accuracy and cost-sensitive learning.",
+      "Used grouped, nested cross-validation, because overlapping windows from the same protein would otherwise leak into the test set.",
+      "Compared five approaches and tuned the decision threshold inside the nested loop: quantile transform, scaling, PCA (200) and cost-sensitive logistic regression."
+    ],
+    found: [
+      "Balanced accuracy 0.80 ± 0.10 on unseen protein groups: 74% of epitopes found and 87% of non-epitopes rejected (ROC-AUC ≈ 0.90).",
+      "At the default 0.5 threshold a random forest never predicted a single epitope; tuning the threshold mattered more than the choice of algorithm.",
+      "4,500 of the 5,000 holdout rows were exact copies of training rows, so the holdout would overstate performance (about 0.93 vs an honest 0.80).",
+      "Protein-language-model embeddings carry most of the signal: ROC-AUC 0.88 on their own vs 0.79 for sequence descriptors."
+    ],
+    means: [
+      "Labs can test the highest-ranked positions first and catch about three in four epitopes while discarding most non-epitopes, saving time and money.",
+      "Spotting leakage is worth more than a higher score: an honest estimate is what researchers can plan around.",
+      "With only 25 epitope peptides, uncertainty is wide, so predictions should guide lab work rather than replace it."
+    ],
+    tools: "Python, pandas, NumPy, scikit-learn (PCA, logistic regression, random forest, nested grouped CV), imbalanced-learn, joblib",
+    repo: "epitope-prediction-chagas"
   },
   car: {
     title: "Car market pricing analysis",
@@ -483,6 +660,10 @@ const PROJECTS = {
       "Horsepower alone explains 77% of price variation; each extra 10 hp adds about 6% to the price.",
       "Dealer margin rises from 6.4% on cars under $20k to 9.1% above $45k.",
       "Large V8, SUV and truck models earn about 9% margin, as much as luxury cars, at a 36% lower median price."
+    ],
+    means: [
+      "Prioritise large V8, SUV and truck models: they deliver near-luxury margins at a much lower price point.",
+      "Horsepower is the main lever on price, so it should anchor pricing and stock decisions."
     ],
     tools: "SQL, Python (pandas, statsmodels, scikit-learn), Power BI, DAX",
     repo: "car-market-pricing-analysis"
@@ -503,6 +684,10 @@ const PROJECTS = {
       "Every genre is tagged correctly at least 78% of the time; Folk is the weakest, most often mistaken for Rock.",
       "Auto-tagging only predictions with at least 80% confidence covers 83% of songs at 93% accuracy, with the rest sent to an editor."
     ],
+    means: [
+      "Automate the confident 83% and send the rest to an editor: most of the work saved, with accuracy kept high.",
+      "Give Folk extra review, since it is most often confused with Rock."
+    ],
     tools: "Python, scikit-learn, imbalanced-learn, gradient boosting",
     repo: "music-genre-analysis"
   },
@@ -522,6 +707,10 @@ const PROJECTS = {
       "Skill-based categories work for specialist roles but break down for generalist ones, which make up most of the market.",
       "Awarded a Distinction."
     ],
+    means: [
+      "Matching candidates on skills rather than job titles fits how the market really works, because most roles are hybrids.",
+      "Fixed categories are still useful for specialist roles such as admin and finance."
+    ],
     tools: "Python, scikit-learn (TF-IDF, K-Means, t-SNE), HDBSCAN, SciPy",
     repo: "job-categorisation-dissertation"
   },
@@ -539,6 +728,9 @@ const PROJECTS = {
       "1st in 2022/23 and 2024/25, 2nd in 2021/22 and 2023/24, and leading 2025/26 after 27 matches.",
       "77.5% win rate at home vs 62.2% away.",
       "The league's most potent attack (2.18 goals per game), narrowly behind Real Madrid on points per game."
+    ],
+    means: [
+      "Away form is the clearest gap between Barcelona and a more dominant title run."
     ],
     tools: "Python, pandas, Matplotlib, Seaborn",
     repo: "barcelona-performance-analysis"
@@ -558,46 +750,84 @@ const PROJECTS = {
       "Four centrality measures each pick a different 'most important' user.",
       "Failures cascade network-wide at a probability of just 0.10, so the hub-centred core is fragile."
     ],
+    means: [
+      "There is no single 'most important' user: influence depends on how it is measured.",
+      "Because the core depends on a few hubs, losing them would spread disruption quickly."
+    ],
     tools: "Python, NetworkX, NumPy, SciPy",
     repo: "wikipedia-voting-network-analysis"
   }
 };
 
-/* ---- project dialog ---- */
+/* ---- project dialog (with shareable links like #project-plastic) ---- */
 const dlg = document.getElementById("dlg");
 let lastTrigger = null;
 function fillList(id, items){
   const ul = document.getElementById(id);
   ul.replaceChildren(...items.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
 }
+function linkBtn(label, href, cls){
+  const a = document.createElement("a");
+  a.className = "btn " + cls; a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = label;
+  return a;
+}
 function openProject(key, trigger){
   const p = PROJECTS[key]; if(!p) return;
-  lastTrigger = trigger;
+  lastTrigger = trigger || null;
   const img = document.getElementById("dlgImg"); img.src = p.img; img.alt = p.alt;
   document.getElementById("dlgTitle").textContent = p.title;
   document.getElementById("dlgQ").textContent = p.q;
   fillList("dlgDid", p.did); fillList("dlgFound", p.found);
+  const meansWrap = document.getElementById("dlgMeansWrap");
+  meansWrap.hidden = !p.means;
+  if(p.means) fillList("dlgMeans", p.means);
   document.getElementById("dlgTools").textContent = p.tools;
   const links = document.getElementById("dlgLinks");
-  const a = document.createElement("a");
-  a.className = "btn btn-glow"; a.href = GH + p.repo; a.target = "_blank"; a.rel = "noopener";
-  a.textContent = "View code and full analysis on GitHub";
-  links.replaceChildren(a);
-  dlg.showModal();
+  const items = [linkBtn("View code and full analysis on GitHub", GH + p.repo, "btn-glow")];
+  (p.extra || []).forEach(x => items.push(linkBtn(x.label, GH + x.href, "btn-ghost")));
+  const copy = document.createElement("button");
+  copy.type = "button"; copy.className = "btn btn-copy"; copy.textContent = "Copy link to this project";
+  copy.addEventListener("click", () => {
+    const url = location.origin + location.pathname + "#project-" + key;
+    const done = () => { copy.textContent = "Link copied"; setTimeout(() => copy.textContent = "Copy link to this project", 2000); };
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt("Copy this link:", url));
+    else prompt("Copy this link:", url);
+  });
+  items.push(copy);
+  links.replaceChildren(...items);
+  if(!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
+  if(location.hash !== "#project-" + key) history.replaceState(null, "", "#project-" + key);
 }
-document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => openProject(el.dataset.open, el)));
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-open]");
+  if(el){ openProject(el.dataset.open, el); return; }
+  const card = e.target.closest(".card");
+  if(card && !e.target.closest("a")){ const b = card.querySelector("[data-open]"); if(b) openProject(b.dataset.open, b); }
+});
 document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
-dlg.addEventListener("close", () => { if(lastTrigger) lastTrigger.focus(); });
+dlg.addEventListener("close", () => {
+  if(location.hash.startsWith("#project-")) history.replaceState(null, "", location.pathname + location.search);
+  if(lastTrigger) lastTrigger.focus();
+});
+function openFromHash(){
+  const m = location.hash.match(/^#project-([a-z]+)$/);
+  if(m && PROJECTS[m[1]]) openProject(m[1], document.querySelector(`[data-open="${m[1]}"]`));
+}
+addEventListener("hashchange", openFromHash);
+openFromHash();
 
-/* ---- filters ---- */
+/* ---- filters (hide a whole group when it has nothing to show) ---- */
 const filterBtns = document.querySelectorAll("[data-filter]");
 const items = document.querySelectorAll(".feature[data-tags], .card[data-tags]");
 filterBtns.forEach(btn => btn.addEventListener("click", () => {
   const f = btn.dataset.filter;
   filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
   items.forEach(it => { it.hidden = !(f === "all" || it.dataset.tags.split(" ").includes(f)); });
+  document.querySelectorAll(".group").forEach(g => {
+    g.hidden = !g.querySelector(".feature[data-tags]:not([hidden]), .card[data-tags]:not([hidden])");
+  });
 }));
 
 /* ---- depth gauge and header ---- */
@@ -626,17 +856,18 @@ function onScroll(){
   head.classList.toggle("scrolled", pastHero && !inDeep);
   head.classList.toggle("deep", inDeep);
   gauge.classList.toggle("deep", scrollY + innerHeight / 2 >= work.offsetTop);
+  if(window.wakePlankton) window.wakePlankton();
 }
 addEventListener("scroll", onScroll, {passive:true});
 addEventListener("resize", onScroll);
-onScroll();
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ---- bioluminescent plankton (only in the deep, respects reduced motion) ---- */
+/* ---- bioluminescent plankton: runs only while visible in the deep ---- */
 (() => {
   const cvs = document.getElementById("plankton"), ctx = cvs.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w, h, dots = [];
+  let w, h, dots = [], running = false;
+  const alpha = () => Math.max(0, (depthFrac - 0.28) / 0.72);
   function size(){
     const r = devicePixelRatio || 1;
     w = innerWidth; h = innerHeight;
@@ -647,22 +878,296 @@ document.getElementById("year").textContent = new Date().getFullYear();
   }
   function draw(){
     ctx.clearRect(0,0,w,h);
-    const a = Math.max(0, (depthFrac - 0.28) / 0.72);
-    if(a > 0){
-      for(const d of dots){
-        if(!still){ d.y -= d.vy; d.x += d.vx; d.p += 0.02; if(d.y < -10){ d.y = h + 10; d.x = Math.random()*w; } }
-        const tw = 0.55 + 0.45 * Math.sin(d.p);
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(142,240,226,${(0.55 * tw * a).toFixed(3)})`;
-        ctx.shadowColor = "rgba(142,240,226,0.9)"; ctx.shadowBlur = 8 * d.r;
-        ctx.fill();
-      }
+    const a = alpha();
+    for(const d of a > 0 ? dots : []){
+      if(!still){ d.y -= d.vy; d.x += d.vx; d.p += 0.02; if(d.y < -10){ d.y = h + 10; d.x = Math.random()*w; } }
+      const tw = 0.55 + 0.45 * Math.sin(d.p);
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(142,240,226,${(0.55 * tw * a).toFixed(3)})`;
+      ctx.shadowColor = "rgba(142,240,226,0.9)"; ctx.shadowBlur = 8 * d.r;
+      ctx.fill();
     }
-    if(!still) requestAnimationFrame(draw);
+    if(!still && a > 0 && !document.hidden) requestAnimationFrame(draw);
+    else running = false;
   }
-  size(); addEventListener("resize", size);
-  if(still) addEventListener("scroll", draw, {passive:true});
-  draw();
+  window.wakePlankton = () => {
+    if(still){ draw(); return; }
+    if(!running && alpha() > 0 && !document.hidden){ running = true; requestAnimationFrame(draw); }
+  };
+  size(); addEventListener("resize", () => { size(); window.wakePlankton(); });
+  document.addEventListener("visibilitychange", window.wakePlankton);
+})();
+onScroll();
+
+/* =====================================================================
+   Lumen: a small scripted assistant about Abir, his work, and the planet.
+   Answers come only from the knowledge base below (no AI, no tracking).
+   ===================================================================== */
+(() => {
+  const EMAIL = "abiralamsrabon98@gmail.com";
+  const LINKEDIN = "https://www.linkedin.com/in/abir-alam-srabon";
+  const open = (key, label) => `<button type="button" class="inline-open" data-open="${key}">${label}</button>`;
+
+  // Each entry: keywords (lower-case; phrases allowed), answer (trusted HTML), follow-up suggestions.
+  const KB = [
+    { id: "hello", keys: ["hello", "hi", "hey", "good morning", "good evening", "who are you", "what are you"],
+      a: `<p>Hi! I'm Lumen, Abir's assistant. I can tell you about Abir's skills, experience and projects, and share what his data shows about pollution and how to help.</p>`,
+      next: ["Who is Abir?", "What are his skills?", "Tell me about the plastic project", "How can I reduce plastic?"] },
+    { id: "about", keys: ["who is abir", "about abir", "about him", "introduce", "summary", "tell me about abir", "background", "profile", "who is he"],
+      a: `<p>Abir Alam Srabon is a Data &amp; Business Analyst based in Birmingham, with an MSc in Data Science from Aston University.</p>
+          <p>He specialises in turning vague requests like "better reporting" into clear KPIs, dashboards and analysis that teams rely on. He wants to use that for the natural world: conservation, environmental research and natural history storytelling.</p>`,
+      next: ["What are his skills?", "Work experience", "Is he available for work?"] },
+    { id: "skills", keys: ["skill", "skills", "good at", "strength", "toolkit", "tools", "tech stack", "technologies", "python", "sql", "power bi", "powerbi", "dax", "excel", "pandas", "scikit", "machine learning", "statistics", "dashboard", "what can he do"],
+      a: `<p>Abir's main skills:</p>
+          <ul><li><b>Analytics &amp; reporting:</b> exploratory analysis, KPI definition, requirements gathering, stakeholder reporting, data visualisation</li>
+          <li><b>BI &amp; data:</b> Power BI, DAX, Excel (pivot tables, lookups), dashboard development, data validation</li>
+          <li><b>Programming:</b> Python (pandas, NumPy, scikit-learn, Matplotlib, Seaborn) and SQL</li>
+          <li><b>Methods:</b> data cleaning, regression, classification, clustering, forecasting, statistical analysis, model evaluation</li></ul>`,
+      next: ["Work experience", "How does he approach analysis?", "Is he available for work?"] },
+    { id: "experience", keys: ["experience", "work history", "job", "jobs", "worked", "career", "employment", "incode", "innovate", "research assistant", "felix", "intern", "internship"],
+      a: `<p><b>Research Assistant, Incode Technology UK Ltd</b> (London, hybrid · Nov 2025 – Mar 2026)<br>On IncodeSense, an Innovate UK project to cut energy use and waste in manufacturing, he built Power BI dashboards the team adopted into weekly reporting, and found patterns in energy use and defect-related waste that shaped three optimisation strategies the engineers adopted. He also prepared data for testing causal AI and anomaly-detection models.</p>
+          <p><b>Data Analyst Intern, Felix Controls</b> (Dhaka · Nov 2023 – Jan 2024)<br>He analysed temperature and ventilation data for a pharmaceutical manufacturer, turned a request for "better reporting" into clear KPIs, and built dashboards that replaced manual reporting.</p>`,
+      next: ["Education", "What are his skills?", "Download his CV"] },
+    { id: "education", keys: ["education", "degree", "university", "msc", "masters", "master's", "bsc", "bachelor", "aston", "brac", "study", "studied", "qualification", "dissertation", "certificate", "course"],
+      a: `<ul><li><b>MSc Data Science (Merit)</b>, Aston University, Birmingham (2025–2026). Dissertation awarded a <b>Distinction</b>; modules in machine learning, statistical modelling and network science.</li>
+          <li><b>BSc Computer Science</b>, BRAC University, Dhaka (2018–2023). Led and published a peer-reviewed IEEE paper on chatbots for mental health.</li>
+          <li>Currently on a PG Programme in Data Analytics &amp; Generative AI (Skill Versed), plus a Data Science Certificate in SQL and statistics (Ostad).</li></ul>`,
+      next: ["Tell me about the IEEE paper", "The dissertation", "Leadership"] },
+    { id: "paper", keys: ["paper", "ieee", "publication", "published", "research paper", "mental health"],
+      a: `<p>During his BSc, Abir led and published a peer-reviewed IEEE paper: <i>A Comparative Study of Chatbots Catered Toward Mental Health</i>. Fittingly, you're talking to a chatbot right now, though a much simpler one!</p>`,
+      next: ["Education", "What are his skills?"] },
+    { id: "leadership", keys: ["leadership", "society", "treasurer", "volunteer", "hackathon", "student representative", "extracurricular"],
+      a: `<p>At Aston, Abir was <b>Treasurer of the Data Science Society</b>, a <b>Student Representative</b>, and a <b>volunteer at Aston Hackathon 2026</b>.</p>`,
+      next: ["Education", "Is he available for work?"] },
+    { id: "projects", keys: ["projects", "project", "portfolio", "work samples", "examples", "which projects", "what has he built", "case study"],
+      a: `<p>His <b>Planet series</b>:</p>
+          <ul><li>${open("ocean", "CO₂ intelligence brief")}: 125 years of emissions for 215 countries</li>
+          <li>${open("plastic", "The Plastic Age")}: 70 years of plastic and a forecast to 2045</li></ul>
+          <p>Other work: ${open("epitope", "Chagas disease epitope prediction")}, ${open("car", "car pricing")}, ${open("music", "music genre tagging")}, ${open("dissertation", "MSc dissertation")}, ${open("network", "Wikipedia network")} and ${open("barcelona", "FC Barcelona")}.</p>`,
+      next: ["Tell me about the plastic project", "What is his proudest project?", "What are his skills?"] },
+    { id: "plasticproj", keys: ["plastic project", "plastic age", "plastic analysis", "plastic forecast", "plastic pollution project"],
+      a: `<p><b>The Plastic Age</b> combines four research datasets and OECD projections to show how plastic grew, where it ends up and what's next.</p>
+          <ul><li>Half of all plastic ever made was produced after <b>2006</b>.</li>
+          <li>Only about <b>20%</b> of plastic waste was recycled in 2015.</li>
+          <li><b>10 countries</b> account for 83% of ocean plastic.</li>
+          <li>His backtested forecast projects about <b>656 million tonnes a year by 2045</b>.</li></ul>
+          <p>${open("plastic", "Open the case study")}</p>`,
+      next: ["Why is plastic a problem?", "How can I reduce plastic?", "Tell me about the CO₂ project"] },
+    { id: "co2proj", keys: ["co2 project", "co₂ project", "carbon project", "emissions project", "ocean & atmosphere", "ocean and atmosphere", "intelligence brief"],
+      a: `<p>The <b>CO₂ intelligence brief</b> was built for a wildlife documentary scenario: 125 years of emissions for 215 countries, analysed in Python and SQL, with a Power BI dashboard.</p>
+          <ul><li>Annual emissions rose <b>19-fold</b> since 1900.</li><li>China overtook the USA in <b>2006</b>.</li><li>The UK cut emissions <b>45%</b> since 2000, the deepest cut in the G7.</li></ul>
+          <p>${open("ocean", "Open the case study")}</p>`,
+      next: ["What can I do about climate change?", "Tell me about the plastic project"] },
+    { id: "epitope", keys: ["epitope", "epitopes", "chagas", "chagas project", "chagas disease", "epitope project", "vaccine project", "disease project", "vaccine", "protein", "parasite", "biology", "health project", "bioinformatics", "trypanosoma"],
+      a: `<p>In the <b>Chagas disease project</b>, Abir built a model that ranks protein positions by how likely they are to be B-cell epitopes, so vaccine researchers can test the most promising ones first.</p>
+          <ul><li>Only <b>0.74%</b> of 45,000 rows were epitopes, so he used balanced accuracy and cost-sensitive learning.</li>
+          <li>Grouped, nested cross-validation gave an honest <b>0.80 balanced accuracy</b>, finding 74% of epitopes.</li>
+          <li>He discovered that <b>4,500 of the 5,000 holdout rows were copies of training data</b>, which would have inflated the score.</li></ul>
+          <p>${open("epitope", "Open the case study")}</p>`,
+      next: ["What is his proudest project?", "How does he approach analysis?"] },
+    { id: "proud", keys: ["proudest", "proud", "best project", "favourite project", "favorite project", "strongest project", "most challenging", "hardest project"],
+      a: `<p>Probably the <b>Chagas epitope project</b>. It had every trap in the book: 0.74% positives, rows that weren't independent, and a holdout set where 90% of rows were copies of the training data.</p><p>His first attempt never finished running. He rebuilt it properly with grouped and nested cross-validation and got an honest 0.80 balanced accuracy. Spotting that leakage taught him more than any score could. ${open("epitope", "Open the case study")}</p>`,
+      next: ["Tell me about a time something went wrong", "How does he approach analysis?"] },
+    { id: "wrong", keys: ["went wrong", "failure", "mistake", "challenge", "difficult", "setback", "problem he solved", "learned from"],
+      a: `<p>His epitope prediction notebook originally never finished: the feature selection was far too slow, and he had assumed the wrong class balance.</p><p>He stepped back, profiled the data properly, found the real 0.74% imbalance, replaced the slow step with PCA, and built a pipeline that runs end to end in about 20 minutes with honest validation.</p>`,
+      next: ["How does he approach analysis?", "What is his proudest project?"] },
+    { id: "approach", keys: ["approach", "principles", "how does he work", "how he thinks", "methodology", "philosophy", "best practice", "leakage", "reproducible", "why data", "why data analysis"],
+      a: `<p>Abir's approach, in eight principles:</p>
+          <ol><li><b>Start with the real question</b> a team would actually ask.</li>
+          <li><b>Accuracy can lie:</b> with imbalanced data he uses macro-F1 or balanced accuracy.</li>
+          <li><b>Guard against leakage</b> with grouped and nested cross-validation and untouched test sets.</li>
+          <li><b>Keep real data real:</b> genuine outliers stay in.</li>
+          <li><b>Report negative results honestly.</b></li>
+          <li><b>Turn models into decisions:</b> thresholds become business dials.</li>
+          <li><b>Make it reproducible:</b> seeded, documented, runnable repos.</li>
+          <li><b>Explain it simply</b>, because a finding only matters if someone can act on it.</li></ol>`,
+      next: ["What is his proudest project?", "What's his SQL level?"] },
+    { id: "sqllevel", keys: ["sql level", "how good is his sql", "sql experience", "window function", "window functions", "joins", "sqlite"],
+      a: `<p>Abir is comfortable with joins, aggregations, CASE logic and window functions such as <code>RANK() OVER</code> and <code>AVG() OVER</code>. He used SQLite in his ${open("car", "car pricing")} and ${open("ocean", "CO₂")} projects to produce the tables behind his Power BI dashboards.</p>`,
+      next: ["What's his Power BI experience?", "What are his skills?"] },
+    { id: "pbilevel", keys: ["power bi experience", "power bi level", "dashboards experience", "how good is his power bi", "bi experience", "themes", "theme"],
+      a: `<p>Abir has built Power BI dashboards professionally at Incode (adopted into weekly reporting) and Felix Controls (replacing manual reporting), plus dashboards for his CO₂ and car pricing projects.</p><p>He's comfortable with data modelling, DAX measures, cards, slicers and custom themes. He even designed two nature-inspired themes, "Deep Ocean" and "Coastal Light".</p>`,
+      next: ["What's his SQL level?", "Work experience"] },
+    { id: "car", keys: ["car", "cars", "dealer", "pricing"],
+      a: `<p>For a dealership group, Abir found that horsepower explains 77% of car prices, and that large V8 and SUV models earn near-luxury margins at a 36% lower price. Tools: SQL, Python and Power BI. ${open("car", "Open the case study")}</p>`,
+      next: ["Which projects show this?", "What are his skills?"] },
+    { id: "music", keys: ["music", "genre", "song", "streaming", "spotify"],
+      a: `<p>Abir compared eight models to auto-tag music genres: 87% accuracy on unseen songs, and a confidence rule that auto-tags 83% of songs at 93% accuracy, sending the rest to an editor. ${open("music", "Open the case study")}</p>`,
+      next: ["Which projects show this?", "What are his skills?"] },
+    { id: "diss", keys: ["the dissertation", "job categorisation", "job categorization", "clustering", "job postings", "tf-idf", "nlp"],
+      a: `<p>His MSc dissertation clustered 64,230 gaming and tech job postings by skills. It showed that 93.7% of jobs are hybrids, so skill-based matching beats job titles. Awarded a Distinction. ${open("dissertation", "Open the case study")}</p>`,
+      next: ["Education", "Which projects show this?"] },
+    { id: "network", keys: ["wikipedia", "network", "graph", "networkx"],
+      a: `<p>Abir analysed 103,689 Wikipedia adminship votes as a network and found that failures cascade network-wide at a probability of just 0.10. ${open("network", "Open the case study")}</p>`,
+      next: ["Which projects show this?"] },
+    { id: "barca", keys: ["barcelona", "football", "la liga", "soccer", "sport"],
+      a: `<p>Five seasons of FC Barcelona: points per game rose from 1.92 to 2.48, and they win 77.5% at home vs 62.2% away. ${open("barcelona", "Open the case study")}</p>`,
+      next: ["Which projects show this?"] },
+    { id: "available", keys: ["available", "availability", "hire", "hiring", "open to work", "looking for", "role", "roles", "position", "vacancy", "relocate", "relocation", "location", "where is he", "based", "visa", "sponsorship", "right to work", "salary", "notice"],
+      a: `<p>Yes! Abir is looking for <b>Data Analyst and Business Analyst roles across the UK</b>, and especially welcomes teams working on the environment, conservation or natural history.</p>
+          <ul><li>Based in Birmingham, open to relocating anywhere in the UK</li><li>Right to work: eligible for Skilled Worker sponsorship (new entrant route)</li></ul>`,
+      next: ["How can I contact him?", "Download his CV", "What are his skills?"] },
+    { id: "contact", keys: ["contact", "email", "reach", "get in touch", "linkedin", "github", "message him", "connect"],
+      a: `<p>The best way is email: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p><p>You can also find him on <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> and <a href="${GH}" target="_blank" rel="noopener">GitHub</a>.</p>`,
+      next: ["Download his CV", "Is he available for work?"] },
+    { id: "cv", keys: ["cv", "resume", "résumé", "download"],
+      a: `<p>Here's <a href="assets/Abir_Alam_Srabon_CV.pdf" download>Abir's CV (PDF)</a>.</p>`,
+      next: ["How can I contact him?", "Work experience"] },
+    { id: "why", keys: ["why nature", "why environment", "attenborough", "natural history", "conservation", "documentary", "why does he care", "mission", "motivation", "passion"],
+      a: `<p>Abir was inspired by natural history films, above all Sir David Attenborough's, which make the evidence impossible to ignore. He believes a good story about the planet rests on careful observation, just like good data analysis.</p><p>His goal is to help film teams, researchers and conservation organisations turn measurements into stories that change minds.</p>`,
+      next: ["Tell me about the plastic project", "Is he available for work?"] },
+
+    /* ---------- awareness ---------- */
+    { id: "plasticwhy", keys: ["plastic problem", "why is plastic", "plastic bad", "plastic pollution", "ocean plastic", "plastic in the ocean", "plastic", "plastics"],
+      a: `<p>Plastic only became common around 1950, yet <b>half of all plastic ever made has been produced since 2006</b>. Most of it is never recycled: in 2015 about 20% was recycled, 26% burned and 55% thrown away.</p>
+          <p>Plastic doesn't disappear, it breaks into microplastics. Even if pollution had stopped in 2020, floating ocean plastic would keep growing for decades.</p>`,
+      next: ["How can I reduce plastic?", "Where does ocean plastic come from?", "What are microplastics?"] },
+    { id: "plasticsource", keys: ["where does ocean plastic come from", "which countries", "who pollutes", "rivers", "river", "source of plastic"],
+      a: `<p>Ocean plastic is concentrated: about <b>10 countries account for 83%</b> of plastic entering the ocean, and <b>just 50 rivers carry about 27%</b>. These are mostly places where waste collection hasn't kept up with growth.</p>
+          <p>Rich countries generate more plastic waste per person but leak less from their own coasts, though they have also exported waste abroad. That makes waste collection and fair trade rules powerful solutions.</p>`,
+      next: ["How can I reduce plastic?", "Is recycling enough?"] },
+    { id: "micro", keys: ["microplastic", "microplastics", "micro plastic", "break down", "breaks down"],
+      a: `<p>Microplastics are tiny fragments, often smaller than a grain of rice, that form when larger plastic breaks apart in sunlight and waves. They're found from deep oceans to Arctic ice.</p><p>Because big pieces keep breaking down, <b>stopping plastic at the source matters far more than cleaning up later</b>.</p>`,
+      next: ["How can I reduce plastic?", "Why is plastic a problem?"] },
+    { id: "recycle", keys: ["recycling", "recycle", "recycled", "is recycling enough", "wish-cycling", "wishcycling"],
+      a: `<p>Recycling helps, but it can't keep up on its own: only about <b>1 in 5 tonnes</b> of plastic waste was recycled in 2015.</p>
+          <ul><li><b>Reduce and reuse first</b>: the best plastic is the one never made.</li><li>Check your council's rules: putting the wrong items in recycling ("wish-cycling") can contaminate whole loads.</li><li>Rinse containers and keep recycling dry and loose.</li></ul>`,
+      next: ["How can I reduce plastic?", "What can I do about climate change?"] },
+    { id: "tipsplastic", keys: ["reduce plastic", "less plastic", "avoid plastic", "how can i help", "what can i do", "help the planet", "tips", "make a difference", "sustainable", "sustainability", "go green", "eco"],
+      a: `<p>Simple things that genuinely help:</p>
+          <ul><li>Carry a <b>reusable bottle, cup and bag</b>; most single-use plastic is packaging.</li>
+          <li>Choose <b>loose fruit and veg</b> and refill shops where you can.</li>
+          <li>Buy <b>fewer, longer-lasting clothes</b>, since synthetic fabrics shed microfibres.</li>
+          <li><b>Recycle correctly</b> using your council's rules, and never litter near rivers or drains.</li>
+          <li>Join a <b>beach or river clean-up</b>, and support groups working on waste collection.</li>
+          <li><b>Speak up:</b> ask brands and your MP for less packaging and better waste systems. Collective action moves the most.</li></ul>`,
+      next: ["What can I do about climate change?", "Is recycling enough?", "Tell me a fact"] },
+    { id: "climate", keys: ["climate", "carbon", "co2", "co₂", "emissions", "global warming", "greenhouse", "fossil", "net zero"],
+      a: `<p>From Abir's CO₂ analysis:</p>
+          <ul><li>Annual CO₂ emissions have risen about <b>19-fold since 1900</b>.</li><li>The UK cut its emissions by <b>45% since 2000</b>, proof that deep cuts are possible.</li><li>The 2020 lockdowns cut global emissions by only <b>4.3%</b>, so lasting change has to come from cleaner energy, not just using less.</li></ul>`,
+      next: ["What can I do about climate change?", "Tell me about the CO₂ project"] },
+    { id: "tipsclimate", keys: ["what can i do about climate", "reduce my carbon", "carbon footprint", "climate change help", "reduce emissions"],
+      a: `<p>Some of the most effective personal steps:</p>
+          <ul><li><b>Travel:</b> walk, cycle or take public transport, and fly less when you can.</li>
+          <li><b>Home energy:</b> insulate, turn the heating down a degree, and choose a renewable tariff.</li>
+          <li><b>Food:</b> waste less, and eat more plant-based meals.</li>
+          <li><b>Buy less, use longer:</b> repair and reuse before buying new.</li>
+          <li><b>Use your voice:</b> vote, talk about it, and back organisations and policies driving clean energy.</li></ul>`,
+      next: ["How can I reduce plastic?", "Tell me a fact"] },
+    { id: "fact", keys: ["fact", "did you know", "random", "surprise me", "something interesting", "fun fact"],
+      a: null, next: ["Tell me another fact", "How can I reduce plastic?"] },
+    { id: "thanks", keys: ["thanks", "thank you", "cheers", "great", "awesome", "cool", "nice"],
+      a: `<p>You're welcome! If you'd like to work with Abir, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`,
+      next: ["Tell me a fact", "How can I reduce plastic?"] }
+  ];
+
+  const FACTS = [
+    "Half of all the plastic ever made has been produced since 2006.",
+    "Plastic production grew 230-fold between 1950 and 2019, from 2 to 460 million tonnes a year.",
+    "Just 50 rivers carry about a quarter of the plastic that reaches the ocean.",
+    "Even if all plastic pollution had stopped in 2020, floating ocean plastic would still grow by 2045 as it breaks into microplastics.",
+    "In 2015, only about 1 in 5 tonnes of plastic waste was recycled.",
+    "Annual CO₂ emissions are about 19 times higher than in 1900.",
+    "The UK has cut its CO₂ emissions by 45% since 2000, the deepest cut in the G7.",
+    "The 2020 lockdowns reduced global CO₂ emissions by only 4.3%."
+  ];
+  let factIdx = Math.floor(Math.random() * FACTS.length);
+
+  const ALIASES = { "which projects show this?": "projects", "the dissertation": "diss", "download his cv": "cv",
+    "tell me another fact": "fact", "tell me a fact": "fact", "work experience": "experience", "leadership": "leadership",
+    "what can i do about climate change?": "tipsclimate", "how can i reduce plastic?": "tipsplastic",
+    "is recycling enough?": "recycle", "where does ocean plastic come from?": "plasticsource",
+    "what are microplastics?": "micro", "why is plastic a problem?": "plasticwhy",
+    "tell me about the plastic project": "plasticproj", "tell me about the co₂ project": "co2proj",
+    "is he available for work?": "available", "how can i contact him?": "contact", "who is abir?": "about",
+    "what are his skills?": "skills", "education": "education", "tell me about the ieee paper": "paper",
+    "what is his proudest project?": "proud", "tell me about a time something went wrong": "wrong",
+    "how does he approach analysis?": "approach", "what's his sql level?": "sqllevel", "what's his power bi experience?": "pbilevel" };
+
+  const norm = t => t.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9₂&'\s-]/g, " ").replace(/\s+/g, " ").trim();
+  function match(text){
+    const q = norm(text), alias = ALIASES[text.toLowerCase().trim()];
+    if(alias) return KB.find(k => k.id === alias);
+    const padded = " " + q + " ";
+    const scored = [];
+    for(const k of KB){
+      let score = 0;
+      for(const key of k.keys){
+        const kk = norm(key);
+        if(padded.includes(" " + kk + " ") || (kk.length > 5 && q.includes(kk))) score += kk.split(" ").length * 2 + kk.length / 20;
+      }
+      if(score > 0) scored.push({k, score});
+    }
+    scored.sort((a, b) => b.score - a.score);
+    // a specific topic beats the generic "projects" list ("the car project" -> car)
+    const specific = scored.find(x => x.k.id !== "projects");
+    if(scored.length && scored[0].k.id === "projects" && specific && specific.score >= 2) return specific.k;
+    return scored.length ? scored[0].k : null;
+  }
+
+  /* ---- UI ---- */
+  const toggle = document.createElement("button");
+  toggle.className = "bot-toggle"; toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "bot");
+  toggle.innerHTML = `<span class="bot-orb" aria-hidden="true"></span>Ask about Abir`;
+  const panel = document.createElement("section");
+  panel.className = "bot"; panel.id = "bot"; panel.hidden = true; panel.setAttribute("aria-label", "Chat with Lumen, Abir's assistant");
+  panel.innerHTML = `
+    <div class="bot-head"><span class="bot-orb" aria-hidden="true"></span>
+      <div><h2>Lumen</h2><p>Abir's assistant · ask about him or the planet</p></div>
+      <button class="bot-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="bot-log" role="log" aria-live="polite"></div>
+    <form class="bot-form" autocomplete="off"><label class="sr-only" for="botInput">Your question</label>
+      <input id="botInput" type="text" maxlength="200" placeholder="Ask a question…"><button type="submit">Send</button></form>
+    <p class="bot-note">A scripted assistant: answers come from Abir's CV and projects.</p>`;
+  document.body.append(toggle, panel);
+  const log = panel.querySelector(".bot-log"), form = panel.querySelector("form"), input = panel.querySelector("input");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function addMsg(html, who){
+    const m = document.createElement("div");
+    m.className = "msg msg-" + who;
+    if(who === "user") m.textContent = html; else m.innerHTML = html;
+    log.append(m); log.scrollTop = log.scrollHeight;
+    return m;
+  }
+  function addChips(list){
+    log.querySelectorAll(".chips-row").forEach(c => c.remove());
+    if(!list || !list.length) return;
+    const row = document.createElement("div"); row.className = "chips-row";
+    list.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t;
+      b.addEventListener("click", () => ask(t)); row.append(b); });
+    log.append(row); log.scrollTop = log.scrollHeight;
+  }
+  function reply(text){
+    const k = match(text);
+    if(!k) return { html: `<p>I'm a small scripted assistant, so I only know about Abir, his projects, and pollution and sustainability. Try one of these, or email Abir at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`,
+      next: ["Who is Abir?", "What are his skills?", "Tell me about the plastic project", "How can I reduce plastic?"] };
+    if(k.id === "fact"){ factIdx = (factIdx + 1) % FACTS.length; return { html: `<p><b>Did you know?</b> ${FACTS[factIdx]}</p>`, next: k.next }; }
+    return { html: k.a, next: k.next };
+  }
+  function ask(text){
+    text = text.trim(); if(!text) return;
+    addMsg(text, "user"); addChips([]);
+    const typing = addMsg(`<span class="typing" aria-label="Lumen is typing"><span></span><span></span><span></span></span>`, "bot");
+    setTimeout(() => { typing.remove(); const r = reply(text); const m = addMsg(r.html, "bot"); addChips(r.next);
+      const userMsg = m.previousElementSibling; log.scrollTop = Math.max(0, (userMsg || m).offsetTop - log.offsetTop - 12); }, reduce ? 0 : 450);
+  }
+  log.addEventListener("click", e => {
+    const b = e.target.closest("[data-open]");
+    if(b){ e.stopPropagation(); setOpen(false); openProject(b.dataset.open, toggle); }
+  });
+  function setOpen(on){
+    panel.hidden = !on; toggle.setAttribute("aria-expanded", String(on));
+    if(on){
+      if(!log.children.length){ addMsg(KB[0].a, "bot"); addChips(KB[0].next); }
+      input.focus();
+    } else toggle.focus();
+  }
+  toggle.addEventListener("click", () => setOpen(true));
+  panel.querySelector(".bot-close").addEventListener("click", () => setOpen(false));
+  panel.addEventListener("keydown", e => { if(e.key === "Escape") setOpen(false); });
+  form.addEventListener("submit", e => { e.preventDefault(); ask(input.value); input.value = ""; });
 })();
 </script>
 </body>
